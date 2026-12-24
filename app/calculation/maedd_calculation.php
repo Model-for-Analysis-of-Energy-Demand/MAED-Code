@@ -125,7 +125,15 @@
 		$unittype = 1000;
 	}
 	*/
-	$unittypedefault=0.114155251141553;
+	//Factor for energy uses calculated from dwellings (households) or floor area (space heating and air conditioning in services)
+	//(million dwellings or m2 x kWh, MJ, kcal, kgoe or kBTU, divided by 1000)
+	if($DefaultEne=='GWyr'){
+		$unittypedefault=0.114155251141553;
+	}elseif($DefaultEne=='GBTU'){
+		$unittypedefault=1000;
+	}else{
+		$unittypedefault=1; //PJ, Tcal, Mtoe
+	}
 	if($DefaultEne=='GWyr'){
         if($DefaultGdp=='Million'){$unittype = 0.000114155251141553;}
         if($DefaultGdp=='Billion'){$unittype = 0.114155251141553;} 
