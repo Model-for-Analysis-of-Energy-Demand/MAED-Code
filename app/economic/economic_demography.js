@@ -188,6 +188,7 @@ function showgrid(results) {
                 //Population
                 if (valuefromgrid['conf'] == 'Pop1') {
                     grid.setCellData(j, e.col + i, parseFloat(100 - Urban[y]));
+                    UrbanRural[y] = parseFloat(100 - Urban[y]); //the number of households below needs the new share
                 }
 
                 //Households
@@ -218,17 +219,20 @@ function showgrid(results) {
                         if (PopGroRate1 == 0) {
                             var popstart = grid.getCellData(j, e.col);
                             grid.setCellData(j, e.col + i, popstart);
+                            Pop[y] = popstart; //the rows below need the new population
                         } else {
                             var yeardiff = allyear[y] - allyear[y - 1];
                             var growthrate = 1 + (PopGroRate1 * 1 / 100);
                             growthrate = (Pop_Prev[y] * 1) * (Math.pow(growthrate, yeardiff));
                             grid.setCellData(j, e.col + i, growthrate);
+                            Pop[y] = growthrate;
                         }
                     } else if (e.col > 4) {
                         var yeardiff = allyear[y] - allyear[y - 1];
                         var growthrate = 1 + (PopGroRate1 * 1 / 100);
                         growthrate = (Pop_Prev[y] * 1) * (Math.pow(growthrate, yeardiff));
                         grid.setCellData(j, e.col + i, growthrate);
+                        Pop[y] = growthrate;
                     }
                 }
                 i++;
